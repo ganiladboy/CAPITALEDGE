@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wells Fargo Account Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #e31837, #c41230);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: #e31837;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Main Content */
+        .dashboard-title {
+            margin: 25px 0 15px;
+            color: #333;
+            font-size: 28px;
+        }
+        
+        .dashboard-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .alert-banner {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .alert-banner i {
+            color: #ffc107;
+            font-size: 24px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+        
+        /* Account Summary */
+        .account-summary {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+        
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .account-balance {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .account-type {
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .account-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .detail-card {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .detail-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .detail-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        /* Account Restrictions Section */
+        .restrictions-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #e31837;
+        }
+        
+        .restriction-list {
+            list-style-type: none;
+        }
+        
+        .restriction-item {
+            padding: 18px;
+            border-left: 4px solid #e31837;
+            background-color: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .restriction-item.warning {
+            border-left-color: #ffc107;
+            background-color: #fff3cd;
+        }
+        
+        .restriction-item.info {
+            border-left-color: #17a2b8;
+            background-color: #d1ecf1;
+        }
+        
+        .restriction-content {
+            flex: 1;
+        }
+        
+        .restriction-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .restriction-description {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .restriction-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-active {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-resolved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        /* Recent Transactions */
+        .transactions-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+        
+        .transaction-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .transaction-date {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .transaction-amount.negative {
+            color: #e31837;
+        }
+        
+        .transaction-amount.positive {
+            color: #28a745;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+        }
+        
+        .action-btn i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #e31837;
+        }
+        
+        .action-btn span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .disclaimer {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+            border-left: 4px solid #6c757d;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .account-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .account-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h1>Wells Fargo</h1>
+            </div>
+            <div class="user-info">
+                <div>Welcome, <strong>Sandra Carl</strong></div>
+                <div class="user-avatar">SC</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="dashboard-title">Account Dashboard</h1>
+        <p class="dashboard-subtitle">Account ending in •••• 4567 | Last updated: January 26, 2026</p>
+        
+        <!-- Alert Banner -->
+        <div class="alert-banner">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>Important:</strong> Your account has restrictions that may limit certain transactions. 
+                Please review the account restriction information below.
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Account Summary -->
+                <div class="account-summary">
+                    <div class="summary-header">
+                        <div>
+                            <h2 class="account-type">Platinum Checking Account</h2>
+                            <div class="account-balance">$567.89</div>
+                        </div>
+                        <div>
+                            <div style="color: #666; font-size: 14px;">Available Balance</div>
+                            <div style="font-size: 24px; font-weight: 600; color: #28a745;">$1,250.00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="account-details">
+                        <div class="detail-card">
+                            <div class="detail-label">Account Number</div>
+                            <div class="detail-value">•••• 4567</div>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-label">Routing Number</div>
+                            <div class="detail-value">121000248</div>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-label">Account Status</div>
+                            <div class="detail-value" style="color: #e31837;">Restricted</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <a href="#" class="action-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>Transfer Funds</span>
+                        </a>
+                        <a href="#" class="action-btn">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span>Pay Bills</span>
+                        </a>
+                        <a href="#" class="action-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Send Money</span>
+                        </a>
+                        <a href="#" class="action-btn">
+                            <i class="fas fa-history"></i>
+                            <span>View Statements</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Recent Transactions -->
+                <div class="transactions-section">
+                    <h2 class="section-title"><i class="fas fa-list"></i> Recent Transactions</h2>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <h4>Grocery Store Purchase</h4>
+                            <div class="transaction-date">Jan 24, 2026</div>
+                        </div>
+                        <div class="transaction-amount negative">-$125.67</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <h4>Direct Deposit - Salary</h4>
+                            <div class="transaction-date">Jan 19, 2026</div>
+                        </div>
+                        <div class="transaction-amount positive">+$500.00</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <h4>Online Subscription</h4>
+                            <div class="transaction-date">Jan 16, 2026</div>
+                        </div>
+                        <div class="transaction-amount negative">-$14.99</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <h4>Utility Bill Payment</h4>
+                            <div class="transaction-date">Jan 10, 2026</div>
+                        </div>
+                        <div class="transaction-amount negative">-$187.32</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Account Restrictions -->
+            <div class="restrictions-section">
+                <h2 class="section-title"><i class="fas fa-exclamation-circle"></i> Account Restrictions</h2>
+                <p style="margin-bottom: 25px; color: #666;">The following restrictions are currently active on your account. Some transactions may be limited until these issues are resolved.</p>
+                
+                <ul class="restriction-list">
+                    <li class="restriction-item">
+                        <div class="restriction-content">
+                            <div class="restriction-title">Daily Withdrawal Limit</div>
+                            <div class="restriction-description">Your daily ATM and cash withdrawal limit has been reduced to $300 due to recent suspicious activity.</div>
+                        </div>
+                        <div class="restriction-status status-active">Active</div>
+                    </li>
+                    <li class="restriction-item warning">
+                        <div class="restriction-content">
+                            <div class="restriction-title">International Transactions Blocked</div>
+                            <div class="restriction-description">All international transactions are currently blocked. Contact customer service to enable international use.</div>
+                        </div>
+                        <div class="restriction-status status-active">Active</div>
+                    </li>
+                    <li class="restriction-item">
+                        <div class="restriction-content">
+                            <div class="restriction-title">Online Transfer Limit</div>
+                            <div class="restriction-description">Zelle and other online transfers limited to $500 per day until identity verification is completed.</div>
+                        </div>
+                        <div class="restriction-status status-pending">Pending</div>
+                    </li>
+                    <li class="restriction-item info">
+                        <div class="restriction-content">
+                            <div class="restriction-title">Overdraft Protection Suspended</div>
+                            <div class="restriction-description">Overdraft protection is temporarily suspended due to recent overdraft incidents.</div>
+                        </div>
+                        <div class="restriction-status status-active">Active</div>
+                    </li>
+                    <li class="restriction-item">
+                        <div class="restriction-content">
+                            <div class="restriction-title">Check Deposits Hold</div>
+                            <div class="restriction-description">Check deposits will be held for 7 business days before funds are available.</div>
+                        </div>
+                        <div class="restriction-status status-resolved">Resolved</div>
+                    </li>
+                </ul>
+                
+                <div style="margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
+                    <h3 style="margin-bottom: 10px; color: #333;">Need Help?</h3>
+                    <p style="margin-bottom: 15px; color: #666;">If you have questions about these restrictions or need assistance resolving them, please contact Wells Fargo customer service.</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <button style="padding: 10px 20px; background-color: #e31837; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-phone-alt"></i> Call Customer Service
+                        </button>
+                        <button style="padding: 10px 20px; background-color: white; color: #333; border: 1px solid #ddd; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-envelope"></i> Send Secure Message
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Wells Fargo Educational Simulation. For demonstration purposes only.</p>
+            <p style="margin-top: 10px; font-size: 12px;">
+                <a href="#" style="color: #666; margin: 0 10px;">Privacy</a> | 
+                <a href="#" style="color: #666; margin: 0 10px;">Security</a> | 
+                <a href="#" style="color: #666; margin: 0 10px;">Terms of Use</a> | 
+                <a href="#" style="color: #666; margin: 0 10px;">Report Fraud</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple interaction for demonstration purposes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click handlers to action buttons
+            const actionButtons = document.querySelectorAll('.action-btn');
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('This feature is simulated for educational purposes. In a real banking application, this would initiate the selected action.');
+                });
+            });
+            
+            // Add click handlers to restriction items for more details
+            const restrictionItems = document.querySelectorAll('.restriction-item');
+            restrictionItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const title = this.querySelector('.restriction-title').textContent;
+                    const status = this.querySelector('.restriction-status').textContent;
+                    alert(`Restriction Details:\n\n${title}\nStatus: ${status}\n\nThis is a simulated restriction for educational purposes.`);
+                });
+            });
+            
+            // Add click handlers to customer service buttons
+            const serviceButtons = document.querySelectorAll('button');
+            serviceButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.textContent.includes('Call Customer Service')) {
+                        alert('Simulated call to customer service. In a real application, this would initiate a call to Wells Fargo customer support.');
+                    } else if (this.textContent.includes('Send Secure Message')) {
+                        alert('Simulated secure message portal. In a real application, this would open a secure messaging interface.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
